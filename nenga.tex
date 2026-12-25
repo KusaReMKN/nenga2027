@@ -1,0 +1,50 @@
+%#! latexmk -lualatex nenga
+\documentclass[
+  lualatex, paper={100mm,148mm}, fontsize=12Q, baselineskip=18H,
+  gutter=.25in, fore-edge=.25in, head_space=.25in, foot_space=.25in,
+]{jlreq}
+\usepackage[match,expert,deluxe,hiragino-pron]{luatexja-preset}
+\renewcommand{\familydefault}{\sfdefault}
+\renewcommand{\kanjifamilydefault}{\gtdefault}
+\usepackage[absolute]{textpos}
+\usepackage{xcolor}\selectcolormodel{gray}
+\usepackage{listings,url}
+\lstset{
+  basicstyle={\ttfamily\small\color[gray]{.7}},
+  columns=fixed, basewidth=.5em, lineskip=-.25em}
+\usepackage{tikz}\usetikzlibrary{positioning}
+\setlength{\parindent}{0pt}
+\pagestyle{empty}
+\begin{document}\bfseries
+\par\vbox to 3\baselineskip{\vfill\hbox to \linewidth{%
+  \hfill\Huge\ebseries 謹賀新年\hfill}\vfill}\vfill\vfill
+\par\hfill
+\begin{tikzpicture}
+  \foreach \i in {-1, +1}
+    \fill (\i, -1.2) ellipse (.3 and 1.2);
+  \foreach \i in {0, 4, 1, 3, 2, 7, 5, 6}
+    \filldraw[fill=white, thick]
+      ({1.5 * cos(45 * \i)}, {1.2 * sin(45 * \i)}) circle (1);
+  \fill[white] (0, 0) ellipse (2.0 and 1.8);
+  \fill (0, -.2) ellipse (1.2 and .8);
+  \foreach \i in {-1, +1}
+    \fill[rotate={10 * \i}] ({.8 * \i}, .2) ellipse (.4 and .2);
+\end{tikzpicture}
+\hfill\null\vfill
+\par\vbox{\centering\large
+  旧年中は大変お世話になりました\\
+  今年もどうぞよろしくお願いいたします}\vfill
+\par\hfill 令和9年（2027年）元旦\vfill\vfill
+\par\leavevmode\vbox{\footnotesize
+  \hbox{この年賀状は{\LaTeX}でつくられました}
+  \hbox{GitHubからソースファイルを得られます}
+  \hbox{\url{https://github.com/KusaReMKN/nenga2027}}}
+\hfill\vbox{\small
+  \hbox{〠690-XXXX}\hbox{松江市○○○○XXXX○○X}\hbox{○○○○○XXX}
+  \hbox{\url{https://kusaremkn.com/}}
+  \hbox{\url{mailto:mkn@kusaremkn.com}}}
+\begin{textblock*}{\dimexpr\paperwidth-.2in\relax}(.1in,0pt)
+  \vbox to \paperheight{\vfill\lstinputlisting{./nenga.tex}\vfill}
+\end{textblock*}
+\end{document}
+% ex: se et ts=2 : %
